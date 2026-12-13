@@ -13,4 +13,4 @@ test('GET /health returns ok', async () => {
   assert.strictEqual(res.status, 200);
   assert.deepStrictEqual(await res.json(), { status: 'ok' });
   server.close();
-});
+}); 
