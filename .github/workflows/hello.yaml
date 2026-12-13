@@ -2,10 +2,11 @@ name: Hello
 on: push
 jobs:
   greet:
-     runs-on: ubuntu-latest
-     steps:
-       - name: Say Hello
-         run: echo "Hello, this is ${{github.actor}}, using ${{runner.os}} runner"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say Hello
+        run: echo "Hello, this is ${{github.actor}}", running on ${{runner.os}} runner"
 
-       - name: Show Commit
-         run: echo "The commit id is ${{github.sha}}, from branch ${{github.ref_name}}"
+      - name: Show Commit
+        run: echo "The commity id is ${{github.sha}}" from ${{github.ref_name}} branch"
+             
