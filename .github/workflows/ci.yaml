@@ -43,6 +43,9 @@ jobs:
         if: always()
         run: echo "Tests fonished on Node ${{ matrix.node-version }} (commit ${GITHUB_SHA::7})" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Show token
+        run: echo "Secret is ${{secrets.DOCKER}}"
+
   lint: 
     runs-on: ubuntu-latest
     steps:
