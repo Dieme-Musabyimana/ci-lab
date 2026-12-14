@@ -1,5 +1,6 @@
 name: Test
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
@@ -26,7 +27,19 @@ jobs:
         run: npm ci
       
       - name: Test
-        run: npm test
+        shell: bash
+        run: npm test | tee test-results.txt
+
+      - name: Upload Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-result-node-${{ matrix.node-version }}
+          path: test-results.txt
+
+      - name: Write run summary
+        if: always()
+        run: echo "Tests fonished on Node ${{ matrix.node-version }} (commit ${GITHUB_SHA::7})" >> "$GITHUB_STEP_SUMMARY"
 
   lint: 
     runs-on: ubuntu-latest
