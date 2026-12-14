@@ -11,7 +11,7 @@ function createApp() {
       res.end(JSON.stringify({ status: 'ok' }));
     } else if (req.url === '/') {
       res.end(JSON.stringify({
-        message: 'Hello from my CI/CD pipeline!',
+        message: 'Just to say hello from my CI/CD pipeline!',
         version: process.env.APP_VERSION || 'dev'
       }));
     } else {
